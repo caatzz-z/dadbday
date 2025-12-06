@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Happy Birthday Dad!</title>
+
+<!-- Fredoka One font -->
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&display=swap" rel="stylesheet">
+
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        background: #fff5f5; /* soft light red tint */
+        font-family: "Fredoka One", cursive;
+    }
+
+    h1 {
+        color: #b80000; /* deep, classy red */
+        text-shadow: 0px 0px 10px gold;
+        margin-bottom: 20px;
+    }
+
+    .gift-box {
+        width: 180px;
+        height: 180px;
+        background: linear-gradient(145deg, #b80000, #7a0000);
+        position: relative;
+        border-radius: 10px;
+        cursor: pointer;
+        box-shadow: 0 0 20px gold;
+        transition: transform 0.3s ease;
+    }
+
+    .gift-box:hover {
+        transform: scale(1.05);
+    }
+
+    .gift-box::before {
+        content: '';
+        position: absolute;
+        width: 40px;
+        height: 100%;
+        background: gold;
+        left: 50%;
+        transform: translateX(-50%);
+    }
+
+    .gift-box::after {
+        content: '';
+        position: absolute;
+        height: 40px;
+        width: 100%;
+        background: gold;
+        top: 50%;
+        transform: translateY(-50%);
+    }
+
+    /* LID */
+    .lid {
+        width: 200px;
+        height: 40px;
+        background: linear-gradient(145deg, #b80000, #7a0000);
+        position: absolute;
+        top: -40px;
+        left: -10px;
+        border-radius: 10px;
+        box-shadow: 0 0 15px gold;
+        transition: transform 0.5s ease;
+    }
+
+    /* Hidden message box */
+    .message {
+        display: none;
+        text-align: center;
+        margin-top: 20px;
+        color: #7a0000;
+        font-size: 22px;
+        opacity: 0;
+        transition: opacity 1s ease;
+    }
+
+    /* Confetti */
+    .confetti {
+        position: fixed;
+        width: 8px;
+        height: 8px;
+        background-color: gold;
+        top: -10px;
+        animation: fall 3s linear infinite;
+    }
+
+    @keyframes fall {
+        from { transform: translateY(-10px) rotate(0deg); }
+        to { transform: translateY(110vh) rotate(360deg); }
+    }
+</style>
+</head>
+
+<body>
+
+<h1>Click the Gift!</h1>
+
+<div class="gift-box" onclick="openGift()">
+    <div class="lid" id="lid"></div>
+</div>
+
+<div class="message" id="msg">
+    Happy Birthday Dad! 🎉<br>
+    Thank you for everything you do. ❤️<br>
+    You’re my hero always.
+</div>
+
+<script>
+function openGift() {
+    const lid = document.getElementById("lid");
+    const msg = document.getElementById("msg");
+
+    // Animate lid
+    lid.style.transform = "translateY(-120px) rotate(25deg)";
+
+    // Show message
+    msg.style.display = "block";
+    setTimeout(() => msg.style.opacity = "1", 200);
+
+    // Confetti
+    for (let i = 0; i < 50; i++) {
+        let conf = document.createElement("div");
+        conf.classList.add("confetti");
+
+        conf.style.left = Math.random() * window.innerWidth + "px";
+        conf.style.backgroundColor = Math.random() > 0.5 ? "gold" : "#b80000";
+
+        conf.style.animationDuration = (Math.random() * 2 + 2) + "s";
+        conf.style.opacity = Math.random();
+
+        document.body.appendChild(conf);
+
+        setTimeout(() => conf.remove(), 3000);
+    }
+}
+</script>
+
+</body>
+</html>
